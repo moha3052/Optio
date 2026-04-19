@@ -17,14 +17,6 @@ const fadeUp = {
   }),
 }
 
-const fadeIn = {
-  hidden: { opacity: 0 },
-  visible: (delay = 0) => ({
-    opacity: 1,
-    transition: { duration: 0.5, ease: 'easeOut', delay },
-  }),
-}
-
 /* ─── helpers ────────────────────────────────────────────── */
 function Reveal({
   children, delay = 0, className = '', x = 0,
@@ -209,21 +201,18 @@ function HeroSection() {
   return (
     <section className="relative overflow-hidden border-b border-gray-100 px-6 pb-0 pt-20 text-center">
       {/* Animated background blobs */}
-      <motion.div
-        className="pointer-events-none absolute left-1/2 top-0 h-125 w-175 -translate-x-1/2 rounded-full bg-green-100/60 blur-[80px]"
-        animate={{ scale: [1, 1.08, 1], opacity: [0.6, 0.8, 0.6] }}
-        transition={{ duration: 6, repeat: Infinity, ease: 'easeInOut' }}
-      />
-      <motion.div
-        className="pointer-events-none absolute left-1/4 top-20 h-75 w-75 rounded-full bg-emerald-100/40 blur-[60px]"
-        animate={{ x: [0, 40, 0], y: [0, -30, 0] }}
-        transition={{ duration: 9, repeat: Infinity, ease: 'easeInOut' }}
-      />
-      <motion.div
-        className="pointer-events-none absolute right-1/4 top-10 h-62.5 w-62.5 rounded-full bg-green-200/30 blur-[50px]"
-        animate={{ x: [0, -30, 0], y: [0, 25, 0] }}
-        transition={{ duration: 7, repeat: Infinity, ease: 'easeInOut', delay: 1 }}
-      />
+      {[
+        { className: 'left-1/2 top-0 h-125 w-175 -translate-x-1/2 bg-green-100/60 blur-[80px]',  animate: { scale: [1, 1.08, 1], opacity: [0.6, 0.8, 0.6] }, duration: 6 },
+        { className: 'left-1/4 top-20 h-75 w-75 bg-emerald-100/40 blur-[60px]',                   animate: { x: [0, 40, 0], y: [0, -30, 0] },               duration: 9 },
+        { className: 'right-1/4 top-10 h-62.5 w-62.5 bg-green-200/30 blur-[50px]',               animate: { x: [0, -30, 0], y: [0, 25, 0] },               duration: 7, delay: 1 },
+      ].map(({ className, animate, duration, delay }, i) => (
+        <motion.div
+          key={i}
+          className={`pointer-events-none absolute rounded-full ${className}`}
+          animate={animate}
+          transition={{ duration, repeat: Infinity, ease: 'easeInOut', delay }}
+        />
+      ))}
 
       <div className="relative mx-auto max-w-4xl">
         {/* Badge */}
@@ -322,84 +311,17 @@ function HeroSection() {
             {/* Glow under mockup */}
             <div className="pointer-events-none absolute -bottom-6 left-1/2 h-16 w-3/4 -translate-x-1/2 rounded-full bg-green-200/60 blur-2xl" />
 
-            <div className="relative rounded-2xl border border-gray-200 bg-white overflow-hidden shadow-2xl shadow-gray-200/80">
-              {/* Browser chrome */}
-              <div className="flex items-center gap-1.5 border-b border-gray-100 bg-gray-50 px-4 py-3">
-                <span className="h-3 w-3 rounded-full bg-red-400/60" />
-                <span className="h-3 w-3 rounded-full bg-yellow-400/60" />
-                <span className="h-3 w-3 rounded-full bg-green-400/60" />
-                <div className="mx-auto flex items-center gap-2 rounded-md bg-white border border-gray-200 px-3 py-1 text-xs text-gray-400">
-                  <span className="h-2 w-2 rounded-full bg-green-500/70" />
-                  app.optio.ai/jobs
-                </div>
-              </div>
-
-              {/* Dashboard */}
-              <div className="grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-gray-100 min-h-70">
-                {/* Job queue */}
-                <div className="col-span-1 p-4 space-y-2 bg-gray-50/50">
-                  <p className="mb-3 text-xs font-semibold uppercase tracking-widest text-gray-400">
-                    Job Queue
-                  </p>
-                  {[
-                    { title: 'Senior Frontend Engineer', co: 'Stripe', match: '98%', active: true },
-                    { title: 'Staff Engineer', co: 'Vercel', match: '94%', active: false },
-                    { title: 'React Lead', co: 'Linear', match: '89%', active: false },
-                  ].map((job, i) => (
-                    <motion.div
-                      key={job.title}
-                      initial={{ opacity: 0, x: -12 }}
-                      animate={{ opacity: job.active ? 1 : 0.55, x: 0 }}
-                      transition={{ duration: 0.4, delay: 1.1 + i * 0.1 }}
-                      className={`rounded-lg border p-3 ${job.active ? 'border-green-200 bg-green-50' : 'border-gray-100 bg-white'}`}
-                    >
-                      <p className="text-xs font-semibold text-gray-900">{job.title}</p>
-                      <p className="text-xs text-gray-500">{job.co} · Remote</p>
-                      <span className={`mt-1.5 inline-block rounded-full px-2 py-0.5 text-[10px] font-medium ${job.active ? 'bg-green-100 text-green-700' : 'bg-gray-100 text-gray-500'}`}>
-                        {job.match}
-                      </span>
-                    </motion.div>
-                  ))}
-                </div>
-
-                {/* Review pane */}
-                <motion.div
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: 1 }}
-                  transition={{ duration: 0.5, delay: 1.3 }}
-                  className="col-span-2 p-5"
-                >
-                  <div className="flex items-start justify-between mb-4">
-                    <div>
-                      <h4 className="text-sm font-bold text-gray-900">Senior Frontend Engineer</h4>
-                      <p className="text-xs text-gray-500">Stripe · Remote · $180k–$230k</p>
-                    </div>
-                    <span className="rounded-full border border-green-200 bg-green-50 px-2.5 py-1 text-[10px] font-semibold text-green-700">
-                      AI GENERATED
-                    </span>
-                  </div>
-                  <div className="rounded-lg border border-gray-100 bg-gray-50 p-3 mb-3">
-                    <p className="mb-1.5 text-[10px] font-semibold uppercase tracking-widest text-gray-400">
-                      Cover Letter Preview
-                    </p>
-                    <p className="text-xs text-gray-600 leading-relaxed line-clamp-2">
-                      Dear Stripe Hiring Team, I am excited to apply for the Senior Frontend
-                      Engineer role. With 6+ years building high-performance React applications...
-                    </p>
-                  </div>
-                  <div className="flex gap-2">
-                    <button className="flex-1 rounded-lg bg-green-600 px-4 py-2 text-xs font-semibold text-white">
-                      Approve &amp; Send
-                    </button>
-                    <button className="rounded-lg border border-gray-200 bg-white px-4 py-2 text-xs text-gray-600">
-                      Edit
-                    </button>
-                    <button className="rounded-lg border border-red-200 bg-red-50 px-4 py-2 text-xs text-red-500">
-                      Reject
-                    </button>
-                  </div>
-                </motion.div>
-              </div>
+            <div className="relative rounded-2xl overflow-hidden shadow-2xl shadow-gray-200/80">
+              {/* Dashboard screenshot */}
+              <Image
+                src="/dashboard-preview.png"
+                alt="Optio dashboard preview"
+                width={0}
+                height={0}
+                sizes="100vw"
+                className="w-full h-auto"
+                priority
+              />
             </div>
           </motion.div>
         </motion.div>

@@ -2,7 +2,7 @@
 
 > Land your next job automatically. Optio finds relevant jobs, writes tailored CVs and cover letters, and submits applications — all on autopilot. You approve before anything is sent.
 
-![Optio Landing Page](public/microsoft-copilot-pEVjp7yIc2A-unsplash.jpg)
+![Optio Landing Page](public/dashboard-preview.png)
 
 ---
 
